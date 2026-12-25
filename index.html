@@ -207,7 +207,8 @@ const hm=()=>{const d=new Date;return String(d.getHours()).padStart(2,'0')+':'+S
 const cnt={};CH.forEach(h=>cnt[h.g]=(cnt[h.g]||0)+1);
 /* a group with one or two channels joins "More", so that no row looks empty */
 const gOf=h=>cnt[h.g]>2&&GS.includes(h.g)?h.g:'more',GS=['news','film','show','kids','region','music'],G=['all','fav',...GS,'more'].filter(g=>g=='all'||g=='fav'||CH.some(h=>gOf(h)==g));
-const inG=g=>g=='fav'?S.fav.map(byName).filter(Boolean):g=='top'?TOP.map(byName).filter(Boolean):CH.filter(h=>g=='all'||gOf(h)==g),pool=()=>inG(S.fil);
+/* favourites too are in channel order, so the most watched come first */
+const inG=g=>g=='fav'?CH.filter(h=>S.fav.includes(h.name)):g=='top'?TOP.map(byName).filter(Boolean):CH.filter(h=>g=='all'||gOf(h)==g),pool=()=>inG(S.fil);
 /* channel up and down stay inside the row or category that the channel was opened from */
 const ring=()=>{const p=inG(S.grp);return p.some(h=>h.n==S.ch)?p:CH},near=d=>{const p=ring(),i=p.findIndex(h=>h.n==S.ch);return p[(i+d+p.length)%p.length]};
 /* rows of the overview: favourites first as soon as there are any */

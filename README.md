@@ -43,7 +43,7 @@ The app notices how you steer it.
 
 In TV Bro, hold OK until a small menu opens, then press Down (Direct navigation). The arrows then go to the app. Back returns to the pointer.
 
-Favourites are stored in the TV's browser by channel name.
+Favourites are stored in the TV's browser by channel name. Their row follows the channel order, so the most watched come first.
 
 ## Channel covers
 
