@@ -254,9 +254,10 @@ async function vid(i){vclose();stop();A.i=i;const x=A.list[i];if(!x)return arcOp
  try{await ytApi()}catch(e){if(id==ytT)vfail(t('noapi'));return}if(id!=ytT)return;
  const f=document.createElement('iframe'),at=pos[x[0]];f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.title=x[1];
  f.src='https://www.youtube.com/embed/'+encodeURIComponent(x[0])+'?enablejsapi=1&autoplay=1&playsinline=1&rel=0&iv_load_policy=3&controls='+(S.m=='mouse'?1:0)+'&start='+(at?at[0]:0)+'&hl='+S.lang+'&origin='+encodeURIComponent(location.origin);$('yt').appendChild(f);
- yt=new YT.Player(f,{events:{onReady:()=>{if(id!=ytT)return;yv('playVideo');setTimeout(()=>{if(id==ytT&&![1,2,3,0].includes(yv('getPlayerState'))){$('wait').textContent='';say(t('vstart'))}},5000)},
+ const late=setTimeout(()=>{if(id==ytT)vfail(t('noapi'))},25000);
+ yt=new YT.Player(f,{events:{onReady:()=>{clearTimeout(late);if(id!=ytT)return;yv('playVideo');setTimeout(()=>{if(id==ytT&&![1,2,3,0].includes(yv('getPlayerState'))){$('wait').textContent='';say(t('vstart'))}},5000)},
   onStateChange:e=>{if(id!=ytT)return;if(e.data==1||e.data==2)$('wait').textContent='';if(e.data==1)vhide(4000);if(e.data==0){const y=A.list[A.i];if(y){delete pos[y[0]];save('pos',pos)}vback()}},
-  onError:e=>{if(id==ytT)vfail('YouTube '+e.data)}}})}
+  onError:e=>{clearTimeout(late);if(id==ytT)vfail('YouTube '+e.data)}}})}
 function vfail(code){vclose();A.err=code||0;S.box='verr';render()}
 function vback(){vclose();arcOpen(A.n,A.day,`[data-a="vid:${A.i}"]`)}
 function vhide(ms){clearTimeout(barT);barT=setTimeout(()=>{if(S.v=='vod'&&S.bar&&!S.box&&yv('getPlayerState')!=2){S.bar=0;render()}},ms)}
