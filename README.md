@@ -36,6 +36,16 @@ In TV Bro, hold OK until a small menu opens, then press Down (Direct navigation)
 
 Favourites are stored in the TV's browser by channel name.
 
+## Archive and rewind
+
+**Archive** lists what a station published on its own YouTube channel in the last 14 days, and plays it with the YouTube player. Channels with an archive carry a small clock on their tile. It is not a recording of the broadcast: stations upload only part of their programme, and stations without recent uploads have no archive.
+
+- `archive/sources.json` maps a channel name from the `CHANNELS` list to its YouTube channel (`@handle` or `UC...` id). Add a line there to give another channel an archive.
+- `.github/workflows/archive.yml` runs `archive/update.mjs` every hour and stores the list on the branch `archive`. YouTube's feeds only show the newest 15 entries, so for busy stations the 14 days fill up over time.
+- To stop it, open the Actions tab, choose "Update archive" and disable the workflow.
+
+**Rewind**: while watching live, press OK and choose "Back 10 min". It appears when the station's stream keeps enough of the past.
+
 If a channel stays black on the TV, try Settings, Video player, TV's own player. The option appears only if the TV supports it.
 
 Includes [hls.js](https://github.com/video-dev/hls.js) 1.7.5 (Apache License 2.0, see `LICENSE-hls.js`).
