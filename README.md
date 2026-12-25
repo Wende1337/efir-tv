@@ -16,29 +16,35 @@ Edit the `CHANNELS` list near the top of the scripts in `index.html`. Each entry
 
 ## Controls
 
-The app notices how you steer it and shows the matching hints at the bottom of the screen.
+The app notices how you steer it.
+
+**Home** shows rows of channels under the live picture of the selected one. Favourites are the first row, and the app opens on the first of them. **All channels** in the menu lists every channel by number, with category filters.
 
 **Arrow keys** (best for everyday use)
 
-| Key | Overview | While watching |
+| Key | Home | While watching |
 | --- | --- | --- |
-| Left, Right | previous, next channel; Left from the first column opens the categories | previous, next channel |
-| Up, Down | one row up or down | next, previous channel |
+| Left, Right | along the row; Left from the first channel opens the menu | previous, next channel of the row |
+| Up, Down | other row; Up from the first row reaches the buttons | next, previous channel |
 | OK | watch | open the menu |
 | Hold OK | add or remove a favourite | |
 | 0 to 9 | go to a channel number | go to a channel number |
 | Yellow (F on a keyboard) | add or remove a favourite | add or remove a favourite |
-| Back (Esc) | one step back | overview |
+| Back (Esc) | to the first channel, then leave | home |
 
-**Mouse pointer** (for TV browsers that keep the arrow keys for a cursor): click a tile to watch, click its star to save it. While watching, move the pointer to show the buttons.
+**Mouse pointer** (for TV browsers that keep the arrow keys for a cursor): click a tile to watch, click its star to save it. The arrows at the end of a row and the white buttons scroll. While watching, move the pointer to show the buttons.
 
 In TV Bro, hold OK until a small menu opens, then press Down (Direct navigation). The arrows then go to the app. Back returns to the pointer.
 
 Favourites are stored in the TV's browser by channel name.
 
+## Channel covers
+
+A channel's cover is a small still of what it last showed on this device. It is taken while the channel plays and stays in the browser; nothing is uploaded. Until then the cover shows rings in the channel's colour from the `CHANNELS` list. Settings, Channel pictures takes a still of every channel in one go. With the TV's own player no stills can be taken.
+
 ## Archive and rewind
 
-**Archive** lists what a station published on its own YouTube channel in the last 14 days, and plays it with the YouTube player. Channels with an archive carry a small clock on their tile. It is not a recording of the broadcast: stations upload only part of their programme, and stations without recent uploads have no archive.
+**Archive** lists what a station published on its own YouTube channel in the last 14 days, and plays it with the YouTube player. The newest uploads also have a row on the home screen. It is not a recording of the broadcast: stations upload only part of their programme, and stations without recent uploads have no archive.
 
 - `archive/sources.json` maps a channel name from the `CHANNELS` list to its YouTube channel (`@handle` or `UC...` id). Add a line there to give another channel an archive.
 - `.github/workflows/archive.yml` runs `archive/update.mjs` every hour and stores the list on the branch `archive`. YouTube's feeds only show the newest 15 entries, so for busy stations the 14 days fill up over time.
