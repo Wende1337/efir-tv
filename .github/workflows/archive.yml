@@ -1,0 +1,31 @@
+name: Update archive
+# Collects the programme list for the archive once an hour and stores it on the branch "archive".
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['archive/**', '.github/workflows/archive.yml']
+permissions:
+  contents: write
+concurrency:
+  group: archive
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the current list
+        run: git fetch -q --depth 1 origin archive && git show FETCH_HEAD:archive.json > /tmp/old.json || echo '{}' > /tmp/old.json
+      - name: Collect
+        run: node archive/update.mjs /tmp/old.json /tmp/archive.json
+      - name: Save
+        run: |
+          mkdir /tmp/out && cd /tmp/out && cp /tmp/archive.json .
+          git init -q -b archive
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive.json && git commit -qm "Update archive"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" archive
