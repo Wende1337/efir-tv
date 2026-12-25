@@ -14,6 +14,13 @@ Then open `http://<computer-ip>:8000` in the TV's browser.
 
 Edit the `CHANNELS` list near the top of the scripts in `index.html`. Each entry holds the name, group, picture, colour, HLS address and a description in English, German and Russian.
 
+The position in the list is the channel number. The order follows the Russian audience:
+
+1. Channels 1 to 10: audience share from Mediascope TV Index, second quarter of 2026 (Спас: first quarter; Известия and РБК: January to September). They also form the row "Most watched in Russia"; the list `TOP` in the script holds their names.
+2. National and Moscow channels without a published national figure, in no measured order.
+3. Regional channels, by population of their region.
+4. Channels that are not broadcast on TV in Russia.
+
 ## Controls
 
 The app notices how you steer it.
