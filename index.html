@@ -3,55 +3,74 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#22060f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#22060f;--deep:#3a0a1b;--mid:#5c1a30;--ink:#fff3f1;--soft:#e8bfc4;--ice:#b4e1ff;--h:Unbounded,"Arial Black",sans-serif}
+:root{color-scheme:dark;--bg:#22060f;--deep:#3a0a1b;--mid:#5c1a30;--ink:#fff3f1;--soft:#e8bfc4;--ice:#b4e1ff;--dark:#1d0510;--h:Unbounded,"Arial Black",sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden}
-body{background:var(--deep);color:var(--ink);font:400 16px/1.4 "Golos Text",Arial,sans-serif;user-select:none;-webkit-user-select:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent}
+body{background:var(--deep);color:var(--ink);font:400 16px/1.35 "Golos Text",Arial,sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent;outline:0}
 h1,h2,p{margin:0}h1,h2{font-family:var(--h);font-weight:700;line-height:1.12}
-#tv,#pic,#pic svg,#pic video,#view{position:absolute;top:0;left:0;width:100%;height:100%}
-#tv{overflow:hidden}#pic{z-index:0;pointer-events:none;background:#000}
-#pic video{object-fit:contain;opacity:0;transition:opacity .3s}#pic.vid video{opacity:1}#pic.vid svg{display:none}
-[data-v=home] #pic video{object-fit:cover}
-#tv[data-v=home] #pic::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(0deg,var(--deep) 30%,rgba(58,10,27,.72) 40%,rgba(58,10,27,0) 58%,rgba(58,10,27,0) 80%,rgba(58,10,27,.6)),linear-gradient(90deg,var(--deep) 14%,rgba(58,10,27,.78) 38%,rgba(58,10,27,0) 66%)}
-#tv[data-v=home].slim #pic::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(58,10,27,.45);z-index:1}
-#tv[data-v=set] #pic{visibility:hidden}
-[data-f]{outline:.2em solid transparent;outline-offset:.18em}[data-f].on{outline-color:var(--ice)}
-header{display:flex;align-items:center;gap:.4em;padding:1.1em 2em .6em}header b{font:700 1.15em var(--h);margin-right:.9em}
-header button,#fil button,.opt button,.acts button{padding:.36em .95em;border-radius:2em;font-weight:500;white-space:nowrap}
-header [aria-current=true],#fil [aria-pressed=true]:not(.on){background:rgba(255,243,241,.18)}
-header button.on,#fil .on,.opt .on,.acts .on{background:var(--ice);color:#1d0510;outline-color:transparent}
-.clk{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums;font-size:1.1em}
-.home,.set{display:flex;flex-direction:column;height:100%}
-#hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 2em;max-width:36em}#hero h1{font-size:2em;margin:.12em 0 .3em}
-.ch{font-weight:600;font-size:1.1em}.sub{color:var(--soft)}.st{margin-top:.6em;font-weight:600;min-height:1.4em}
+#tv,#view,#art,#art svg,#pic video{position:absolute;top:0;left:0;width:100%;height:100%}
+#tv{overflow:hidden}#tv[data-m=keys],#tv[data-m=keys] button{cursor:none}
 .sc{overflow:auto;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
-#fil{display:flex;gap:.3em;padding:.4em 2em}#fil button{flex:none}
-#str{display:flex;gap:.9em;padding:.55em 2em 1.7em;min-height:8.8em}
-.card{flex:none;width:11.5em;height:6.5em;border-radius:.5em;background:var(--k);padding:.65em .8em;display:flex;flex-direction:column}
-.card b{font:700 .95em/1.15 var(--h);margin-top:auto;overflow-wrap:break-word}.card span{font-size:.95em;font-weight:600;display:flex;justify-content:space-between}
-.card.off{background:#4a3038}.star{width:1.1em;height:1.1em;fill:currentColor}
-.none{padding:1.2em 0;color:var(--soft);max-width:34em}
-#bar{position:absolute;left:0;right:0;bottom:0;padding:4.5em 2em 1.5em;background:linear-gradient(0deg,rgba(34,6,15,.97) 55%,rgba(34,6,15,0));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3em 1.4em;align-items:center}
-#bar .no{font:700 3.2em/1 var(--h)}#bar h2{font-size:1.35em}#bar .acts{grid-column:1/-1;margin-top:.7em}
-.acts{display:flex;flex-wrap:wrap;gap:.5em}.acts button{background:rgba(255,243,241,.16)}
-#lst{position:absolute;left:0;top:0;bottom:0;width:min(24em,86%);background:var(--deep);padding:1.2em}
-.row{display:grid;grid-template-columns:2.2em minmax(0,1fr);width:100%;padding:.5em .7em;border-radius:.4em;align-items:center}
-.row.on{background:var(--ice);color:#1d0510;outline-color:transparent}.row.on .sub{color:#43202c}.row b{font:700 1.1em var(--h)}.row strong{display:block;font-weight:600}
-.cut1{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(30em,88%);background:#22060f;border:1px solid var(--mid);padding:1.5em 1.7em;border-radius:.6em;z-index:2}.box h2{font-size:1.25em;margin-bottom:.5em}.box .acts{margin-top:1.1em}
+.sub{color:var(--soft)}.cut1{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* picture: full screen while watching, a corner preview in the overview */
+#pic{position:absolute;top:0;right:0;width:100%;height:100%;z-index:0;pointer-events:none;background:#000}
+#pic video{object-fit:contain;opacity:0;transition:opacity .3s}#pic.vid video{opacity:1}#pic.vid #art{display:none}
+[data-v=home] #pic{width:27em;height:15.2em;background:none}
+[data-v=home] #pic::after{content:"";position:absolute;top:0;right:0;bottom:-1px;left:-1px;background:linear-gradient(90deg,var(--deep),rgba(58,10,27,0) 38%),linear-gradient(0deg,var(--deep) 12%,rgba(58,10,27,0) 42%)}
+[data-v=set] #pic,[data-v=help] #pic{visibility:hidden}
+/* focus: one look everywhere */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:2.6em;padding:.3em 1.1em;border-radius:.6em;font-weight:600;background:rgba(255,243,241,.14);white-space:nowrap}
+.b.on,.ri.on{background:var(--ice);color:var(--dark)}.b[aria-pressed=true]:not(.on){background:var(--ink);color:#2a0713}
+svg.i{width:1.25em;height:1.25em;fill:currentColor;flex:none}
+/* overview */
+.wrap{display:grid;grid-template-columns:11.5em minmax(0,1fr);height:100%}
+#rail{background:var(--bg);padding:1.1em .7em .7em;display:flex;flex-direction:column;gap:.15em}
+#rail b{font:700 1.2em var(--h);padding:0 .6em .5em}
+.ri{display:flex;align-items:center;justify-content:space-between;min-height:2.05em;padding:.1em .8em;border-radius:.5em;font-weight:500;flex:none}
+.ri span{font-size:.93em;color:var(--soft)}.ri.on span{color:#43202c}.ri[aria-current=true]:not(.on){background:var(--mid)}#rail hr{flex:1;border:0;margin:0}
+.main{display:flex;flex-direction:column;height:100%}
+#hero{height:9.7em;flex:none;padding:1.2em 1.5em 0;position:relative}#hero h1{font-size:1.7em;margin-bottom:.2em}#hero .sub{max-width:23em}
+#hero .acts{display:flex;gap:.6em;margin-top:.8em}.clk{position:absolute;right:1.4em;top:1.1em;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 0 .5em #000}
+.gw{flex:1;position:relative;z-index:1}
+#grid{position:absolute;top:0;right:0;bottom:0;left:0;padding:.7em 1.5em 1em;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.75em;align-content:start}
+.tile{position:relative;height:4.9em}
+.card{width:100%;height:100%;border-radius:.55em;background:var(--k);padding:.5em .7em .55em;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.card i{font-style:normal;font-weight:600}.card b{font:700 .82em/1.2 var(--h);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;hyphens:none}
+.card.on{box-shadow:0 0 0 .13em var(--deep),0 0 0 .42em var(--ice)}.card.off{background:#4a3038}.card.off i::after{content:" · " attr(data-off);font-weight:400}
+.sv{position:absolute;right:0;top:0;width:2.7em;height:2.5em;display:grid;place-items:center;border-radius:.5em}
+.sv svg{width:1.45em;height:1.45em;fill:none;stroke:#fff;stroke-width:1.8}.sv.is svg{fill:#fff}[data-m=keys] .sv:not(.is){display:none}[data-m=mouse] .sv:hover{background:rgba(0,0,0,.35)}
+.pgs{display:none}[data-m=mouse] .more .pgs{position:absolute;right:.5em;bottom:.6em;display:grid;gap:.4em}.pgs .b{width:3em;height:3em;padding:0;background:var(--ink);color:#2a0713;box-shadow:0 .2em .8em rgba(0,0,0,.5)}[data-m=mouse] .more #grid{padding-right:4.3em}
+.none{grid-column:1/-1;padding:1em 0;color:var(--soft);max-width:34em;font-size:1.05em}
+#hint{flex:none;display:flex;flex-wrap:wrap;gap:.3em 1.3em;padding:.5em 1.5em .65em;color:var(--soft);background:var(--bg)}kbd{font:600 .93em "Golos Text",Arial,sans-serif;color:var(--dark);background:var(--soft);border-radius:.3em;padding:.08em .5em;margin-right:.35em}
+/* watching */
+.side{position:absolute;top:50%;transform:translateY(-50%);width:9em;min-height:9em;border-radius:.8em;background:rgba(34,6,15,.86);padding:.9em .7em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;text-align:center;font-weight:600}
+.side svg{width:2.6em;height:2.6em;fill:currentColor}.side span{width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.side.l{left:1.2em}.side.r{right:1.2em}.side:hover,.side.on{background:var(--ice);color:var(--dark)}
+#bar{position:absolute;left:0;right:0;bottom:0;padding:1em 2em 1.2em;background:rgba(34,6,15,.94);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3em 1.4em;align-items:center}
+#bar .no{font:700 3em/1 var(--h)}#bar h2{font-size:1.35em}#bar .clk{position:static;text-shadow:none;font-size:1.1em}#bar .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6em;margin-top:.6em}
+#bar #hint{grid-column:1/-1;padding:.5em 0 0;background:none}
+#lst{position:absolute;left:0;top:0;bottom:0;width:min(26em,90%);background:var(--deep);padding:1em}
+.row{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;width:100%;min-height:3.3em;padding:.35em .8em;border-radius:.5em;align-items:center}.row b{font:700 1.05em var(--h)}.row strong{display:block;font-weight:600}
+.row.on{background:var(--ice);color:var(--dark)}.row.on .sub{color:#43202c}.row[aria-current=true]:not(.on){background:var(--mid)}
+.box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(32em,90%);background:var(--bg);border:1px solid var(--mid);padding:1.5em 1.7em;border-radius:.7em;z-index:4}.box h2{font-size:1.25em;margin-bottom:.5em}.box .acts{display:flex;flex-wrap:wrap;gap:.6em;margin-top:1.1em}
 #wait{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:rgba(34,6,15,.85);padding:.6em 1.2em;border-radius:.5em;font-weight:600}
-#num{position:absolute;right:.7em;top:.5em;font:700 3.6em/1 var(--h);background:rgba(34,6,15,.85);padding:.15em .3em;border-radius:.15em}
-#msg{position:absolute;right:1.4em;top:3.6em;background:var(--ink);color:#2a0713;font-weight:600;padding:.55em 1.1em;border-radius:.5em;max-width:88%;z-index:3}
+#num{position:absolute;right:.8em;top:.6em;background:rgba(34,6,15,.92);padding:.4em .9em;border-radius:.5em;z-index:5;text-align:right;font-weight:600}#num b{display:block;font:700 3.2em/1.1 var(--h)}
+#msg{position:absolute;left:50%;top:1em;transform:translateX(-50%);background:var(--ink);color:#2a0713;font-weight:600;padding:.6em 1.2em;border-radius:.5em;max-width:90%;z-index:6}
+[data-v=home] #msg{top:auto;bottom:3.4em;box-shadow:0 .3em 1.2em rgba(0,0,0,.5);width:max-content}
 #num:empty,#msg:empty,#wait:empty{display:none}
-.set .sc{padding:.4em 2em 1.4em;flex:1}.set h1{font-size:1.7em;margin-bottom:.5em}
-.opt{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:.4em 1em;align-items:center;padding:.5em 0}.opt div{display:flex;flex-wrap:wrap;gap:.4em}
-.opt button{background:rgba(255,243,241,.12)}.opt [aria-pressed=true]:not(.on){background:var(--ink);color:#2a0713}
-.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:.3em 2em;margin-top:.9em;padding-top:1em;border-top:1px solid var(--mid)}.keys p{display:grid;grid-template-columns:7em 1fr;gap:.8em}.keys b{font-weight:600}
-.slim header{padding:.8em 1.1em .4em;gap:0}.slim header b{display:none}.slim #hero,.slim #fil,.slim #str,.slim .set .sc{padding-left:1.1em;padding-right:1.1em}
-.slim #hero h1{font-size:1.45em}.slim .opt{grid-template-columns:1fr}.slim #bar{padding:4em 1.1em 1.3em;grid-template-columns:auto minmax(0,1fr)}.slim #bar .no{font-size:2.4em}.slim #bar .clk{display:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* settings and help */
+.page{padding:1.3em 1.8em 1.5em;height:100%}.page h1{font-size:1.6em;margin-bottom:.6em}
+.opt{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:.4em 1em;align-items:center;padding:.4em 0}.opt div{display:flex;flex-wrap:wrap;gap:.5em;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:1em}.two section{background:var(--bg);border-radius:.7em;padding:1em 1.2em 1.1em}.two section.now{background:var(--mid)}
+.two h2{font-size:1.05em}.two .sub{margin:.35em 0 .7em}.two section p.k{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:.8em;padding:.2em 0;align-items:start}.two kbd{margin:0;justify-self:start}
+.tip{margin:-.2em 0 1em;max-width:52em}.tip b{font-weight:600}
+/* phone, upright */
+.slim .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.slim #rail{flex-direction:row;overflow:auto;padding:.6em .7em;gap:.3em;z-index:2}.slim #rail b,.slim #rail hr{display:none}.slim .ri{min-height:3em;gap:.5em}
+.slim[data-v=home] #pic{width:100%;height:56vw;top:4.2em;opacity:.55}.slim #hero{height:11em;padding:1.4em 1.1em 0}.slim #grid{padding-left:1.1em;padding-right:1.1em}.slim .more #grid{padding-right:1.1em!important}.slim .pgs{display:none!important}
+.slim .opt{grid-template-columns:minmax(0,1fr)}.slim .page{padding:1.1em}.slim #bar{padding:1em 1.1em 1.3em;gap:.3em .9em}.slim #bar .no{font-size:2.2em}.slim .side{top:auto;bottom:16em;width:7.5em;min-height:6em;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<main id="tv" data-v="home"><div id="pic"><div id="art"></div><video id="v" playsinline muted></video></div><div id="view"></div><div id="wait" role="status"></div><div id="num"></div><div id="msg" role="status"></div></main>
+<main id="tv" data-v="home" data-m="keys"><div id="pic"><div id="art"></div><video id="v" playsinline muted></video></div><div id="view"></div><div id="wait" role="status"></div><div id="num"></div><div id="msg" role="status"></div></main>
 <script>
 /* ============ CHANNELS: edit this list ============
    name, group (news film show region music kids more), picture, colour, stream address, [English, German, Russian] description */
@@ -128,9 +147,21 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
 <script>{
 const $=i=>document.getElementById(i),tv=$('tv'),view=$('view'),pic=$('pic'),v=$('v');
 const T={
-en:{home:'Live',set:'Settings',all:'All',fav:'Favourites',news:'News',film:'Films',show:'Shows',region:'Regional',music:'Music',kids:'Family',more:'More',addf:'Add favourite',delf:'Remove favourite',list:'Channels',nof:'No favourites yet. Open a channel, press OK and choose “Add favourite”.',lang:'Language',start:'When the app opens',s0:'Show live overview',s1:'Play last channel',eng:'Video player',e0:'Automatic',e1:'TV’s own player',chk:'Channels',chkb:'Check all now',chkr:'{n} of {m} reachable',busy:'Checking {n} of {m}',added:'added to favourites',gone:'removed from favourites',nochan:'No channel',load:'Loading channel',live:'On air',off:'Not reachable',err:'This channel is not available',errt:'The station may be off air or block viewers in your country.',retry:'Try again',next:'Next channel',snd:'Press OK for sound',exit:'Close the app?',yes:'Close',no:'Stay',pause:'Paused',hb:'Overview',keys:[['Up, Down','change channel while watching'],['Left','open the channel list'],['OK','select, or show channel info'],['0 to 9','jump to a channel number'],['Yellow or F','add or remove a favourite'],['Back or Esc','go one step back']]},
-de:{home:'Live',set:'Einstellungen',all:'Alle',fav:'Favoriten',news:'Nachrichten',film:'Filme',show:'Shows',region:'Regional',music:'Musik',kids:'Familie',more:'Mehr',addf:'Zu Favoriten',delf:'Favorit entfernen',list:'Sender',nof:'Noch keine Favoriten. Sender öffnen, OK drücken und „Zu Favoriten“ wählen.',lang:'Sprache',start:'Beim Start der App',s0:'Live-Übersicht zeigen',s1:'Letzten Sender abspielen',eng:'Videoplayer',e0:'Automatisch',e1:'Player des Fernsehers',chk:'Sender',chkb:'Alle jetzt prüfen',chkr:'{n} von {m} erreichbar',busy:'Prüfe {n} von {m}',added:'zu Favoriten hinzugefügt',gone:'aus Favoriten entfernt',nochan:'Kein Sender',load:'Sender wird geladen',live:'Auf Sendung',off:'Nicht erreichbar',err:'Dieser Sender ist nicht verfügbar',errt:'Der Sender sendet gerade nicht oder sperrt Zuschauer in deinem Land.',retry:'Erneut versuchen',next:'Nächster Sender',snd:'OK drücken für Ton',exit:'App schließen?',yes:'Schließen',no:'Bleiben',pause:'Pausiert',hb:'Übersicht',keys:[['Hoch, Runter','beim Ansehen Sender wechseln'],['Links','Senderliste öffnen'],['OK','auswählen oder Senderinfo zeigen'],['0 bis 9','direkt zur Sendernummer'],['Gelb oder F','Favorit setzen oder entfernen'],['Zurück, Esc','einen Schritt zurück']]},
-ru:{home:'Сейчас',set:'Настройки',all:'Все',fav:'Избранное',news:'Новости',film:'Кино',show:'Шоу',region:'Регионы',music:'Музыка',kids:'Семья',more:'Ещё',addf:'В избранное',delf:'Убрать из избранного',list:'Каналы',nof:'Пока пусто. Откройте канал, нажмите OK и выберите «В избранное».',lang:'Язык',start:'При запуске',s0:'Показать обзор эфира',s1:'Включить последний канал',eng:'Видеоплеер',e0:'Автоматически',e1:'Плеер телевизора',chk:'Каналы',chkb:'Проверить все',chkr:'Доступно {n} из {m}',busy:'Проверка {n} из {m}',added:'добавлен в избранное',gone:'удалён из избранного',nochan:'Нет канала',load:'Канал загружается',live:'В эфире',off:'Недоступен',err:'Канал недоступен',errt:'Возможно, канал не вещает или закрыт для вашей страны.',retry:'Повторить',next:'Следующий канал',snd:'Нажмите OK, чтобы включить звук',exit:'Закрыть приложение?',yes:'Закрыть',no:'Остаться',pause:'Пауза',hb:'Обзор',keys:[['Вверх, вниз','переключить канал при просмотре'],['Влево','открыть список каналов'],['OK','выбрать или показать сведения'],['0–9','перейти к номеру канала'],['Жёлтая или F','добавить или убрать из избранного'],['Назад, Esc','на шаг назад']]}};
+en:{all:'All channels',fav:'Favourites',news:'News',film:'Films',show:'Shows',region:'Regional',music:'Music',kids:'Family',more:'More',set:'Settings',help:'Remote help',watch:'Watch',addf:'Add to favourites',delf:'Remove favourite',list:'Quick list',hb:'Overview',nof:'No favourites yet. Hold OK on any channel to save it here.',nofm:'No favourites yet. Click the star on any channel to save it here.',lang:'Language',start:'When the app opens',s0:'Show channels',s1:'Play last channel',eng:'Video player',e0:'Automatic',e1:'TV’s own player',chk:'Channels',chkb:'Check all now',chkr:'{n} of {m} reachable',busy:'Checking {n} of {m}',added:'saved to favourites',gone:'removed from favourites',nochan:'No channel',load:'Loading channel',live:'On air',off:'offline',err:'This channel is not available',errt:'The station may be off air or block viewers in your country.',retry:'Try again',next:'Next channel',snd:'Press OK for sound',exit:'Close the app?',yes:'Close',no:'Stay',homekey:'Press the Home button on your remote to leave',pause:'Paused',of:'{n} of {m}',
+hk:[['OK','watch'],['Hold OK','save as favourite'],['◀','categories']],hm:[['Click','a channel to watch'],['☆','save as favourite']],pk:[['◀ ▶','previous, next channel'],['OK','menu'],['Back','overview']],mk:[['◀ ▶','choose'],['OK','select'],['▲ ▼','change channel']],
+now:'Active now',ak:'Arrows',at:'Best for everyday use: browsing and changing channels.',akeys:[['◀ ▶ ▲ ▼','move between channels'],['OK','watch, or open the menu while watching'],['Hold OK','add or remove a favourite'],['◀ ▶','while watching: previous or next channel'],['0 to 9','go to a channel number'],['Back','one step back']],
+mt:'Mouse pointer',mtt:'Only for browsers that do not pass the arrows on.',mkeys:[['Click a tile','watch the channel'],['Click ☆','add or remove a favourite'],['Move','while watching: shows the buttons'],['◀ ▶ buttons','previous or next channel'],['▲ ▼ buttons','scroll the channels']],
+tip:'<b>Arrows only move a pointer?</b> The browser is keeping them. In TV Bro, hold OK until a small menu opens, then press Down (Direct navigation). In that mode, Back returns to the pointer.'},
+de:{all:'Alle Sender',fav:'Favoriten',news:'Nachrichten',film:'Filme',show:'Shows',region:'Regional',music:'Musik',kids:'Familie',more:'Mehr',set:'Einstellungen',help:'Hilfe',watch:'Ansehen',addf:'Zu Favoriten',delf:'Favorit entfernen',list:'Schnellliste',hb:'Übersicht',nof:'Noch keine Favoriten. Halte OK auf einem Sender gedrückt, um ihn hier zu speichern.',nofm:'Noch keine Favoriten. Klicke auf den Stern eines Senders, um ihn hier zu speichern.',lang:'Sprache',start:'Beim Start der App',s0:'Sender zeigen',s1:'Letzten Sender abspielen',eng:'Videoplayer',e0:'Automatisch',e1:'Player des Fernsehers',chk:'Sender',chkb:'Alle jetzt prüfen',chkr:'{n} von {m} erreichbar',busy:'Prüfe {n} von {m}',added:'als Favorit gespeichert',gone:'aus Favoriten entfernt',nochan:'Kein Sender',load:'Sender wird geladen',live:'Auf Sendung',off:'offline',err:'Dieser Sender ist nicht verfügbar',errt:'Der Sender sendet gerade nicht oder sperrt Zuschauer in deinem Land.',retry:'Erneut versuchen',next:'Nächster Sender',snd:'OK drücken für Ton',exit:'App schließen?',yes:'Schließen',no:'Bleiben',homekey:'Drücke die Home-Taste der Fernbedienung, um die App zu verlassen',pause:'Pausiert',of:'{n} von {m}',
+hk:[['OK','ansehen'],['OK halten','als Favorit speichern'],['◀','Kategorien']],hm:[['Klick','auf einen Sender zum Ansehen'],['☆','als Favorit speichern']],pk:[['◀ ▶','voriger, nächster Sender'],['OK','Menü'],['Zurück','Übersicht']],mk:[['◀ ▶','wählen'],['OK','bestätigen'],['▲ ▼','Sender wechseln']],
+now:'Gerade aktiv',ak:'Pfeiltasten',at:'Am besten für jeden Tag: stöbern und Sender wechseln.',akeys:[['◀ ▶ ▲ ▼','zwischen Sendern bewegen'],['OK','ansehen, beim Ansehen Menü öffnen'],['OK halten','Favorit setzen oder entfernen'],['◀ ▶','beim Ansehen: voriger oder nächster Sender'],['0 bis 9','direkt zur Sendernummer'],['Zurück','einen Schritt zurück']],
+mt:'Mauszeiger',mtt:'Nur für Browser, die die Pfeiltasten nicht weitergeben.',mkeys:[['Klick auf Kachel','Sender ansehen'],['Klick auf ☆','Favorit setzen oder entfernen'],['Bewegen','beim Ansehen: zeigt die Tasten'],['Tasten ◀ ▶','voriger oder nächster Sender'],['Tasten ▲ ▼','Sender scrollen']],
+tip:'<b>Die Pfeile bewegen nur einen Mauszeiger?</b> Dann behält der Browser sie für sich. In TV Bro: OK halten, bis ein kleines Menü erscheint, dann Runter drücken (Direktnavigation). In diesem Modus führt Zurück wieder zum Zeiger.'},
+ru:{all:'Все каналы',fav:'Избранное',news:'Новости',film:'Кино',show:'Шоу',region:'Регионы',music:'Музыка',kids:'Семья',more:'Ещё',set:'Настройки',help:'Пульт',watch:'Смотреть',addf:'В избранное',delf:'Убрать из избранного',list:'Быстрый список',hb:'Обзор',nof:'Пока пусто. Удерживайте OK на канале, чтобы сохранить его здесь.',nofm:'Пока пусто. Нажмите на звезду канала, чтобы сохранить его здесь.',lang:'Язык',start:'При запуске',s0:'Показать каналы',s1:'Включить последний канал',eng:'Видеоплеер',e0:'Автоматически',e1:'Плеер телевизора',chk:'Каналы',chkb:'Проверить все',chkr:'Доступно {n} из {m}',busy:'Проверка {n} из {m}',added:'сохранён в избранном',gone:'удалён из избранного',nochan:'Нет канала',load:'Канал загружается',live:'В эфире',off:'недоступен',err:'Канал недоступен',errt:'Возможно, канал не вещает или закрыт для вашей страны.',retry:'Повторить',next:'Следующий канал',snd:'Нажмите OK, чтобы включить звук',exit:'Закрыть приложение?',yes:'Закрыть',no:'Остаться',homekey:'Чтобы выйти, нажмите кнопку «Домой» на пульте',pause:'Пауза',of:'{n} из {m}',
+hk:[['OK','смотреть'],['Удерживать OK','в избранное'],['◀','категории']],hm:[['Клик','по каналу, чтобы смотреть'],['☆','в избранное']],pk:[['◀ ▶','предыдущий, следующий'],['OK','меню'],['Назад','обзор']],mk:[['◀ ▶','выбор'],['OK','подтвердить'],['▲ ▼','сменить канал']],
+now:'Сейчас включено',ak:'Стрелки',at:'Удобнее всего каждый день: выбор и переключение каналов.',akeys:[['◀ ▶ ▲ ▼','перемещение по каналам'],['OK','смотреть, при просмотре открыть меню'],['Удерживать OK','добавить или убрать из избранного'],['◀ ▶','при просмотре: предыдущий или следующий канал'],['0–9','перейти к номеру канала'],['Назад','на шаг назад']],
+mt:'Указатель мыши',mtt:'Только если браузер не передаёт стрелки.',mkeys:[['Клик по плитке','смотреть канал'],['Клик по ☆','добавить или убрать из избранного'],['Движение','при просмотре: показать кнопки'],['Кнопки ◀ ▶','предыдущий или следующий канал'],['Кнопки ▲ ▼','прокрутка каналов']],
+tip:'<b>Стрелки двигают только указатель?</b> Их перехватывает браузер. В TV Bro удерживайте OK, пока не появится маленькое меню, затем нажмите «Вниз» (прямая навигация). В этом режиме «Назад» возвращает указатель.'}};
 const CH=CHANNELS.map((a,i)=>({n:i+1,name:a[0],g:a[1],s:a[2],k:a[3],u:a[4],d:a[5]}));
 const SC={
 film:c=>`<rect width="1600" height="900" fill="#122b3d"/><circle cx="1290" cy="190" r="74" fill="#f6e3b4"/><path d="M0 420h150v-120h180v90h140v-170h170v210h130v-130h160v160h170v-230h150v150h180v-90h170v610H0z" fill="#1b4157"/><path d="M0 560h260v-90h190v60h230v-110h180v140h260v-80h220v60h260v360H0z" fill="#0d2230"/>${[330,520,790,1190,1390].map((x,i)=>`<path d="M${x} ${i%2?480:530}h26v34h-26zM${x+52} ${i%2?480:530}h26v34h-26z" fill="#f2c56b"/>`).join('')}<path d="M0 730h1600v170H0z" fill="#081821"/><path d="M0 800h1600M0 838h1600" stroke="#3a6076" stroke-width="7"/><g class="sway"><path d="M1090 460l30-70h60l30 70" fill="none" stroke="#6f98ab" stroke-width="7"/><rect x="800" y="468" width="600" height="312" rx="34" fill="${c}"/><path d="M800 660h600v86a34 34 0 0 1-34 34H834a34 34 0 0 1-34-34z" fill="#f4e6d0"/><path d="M834 512h112v116H834zM972 512h112v116H972zM1110 512h112v116h-112zM1248 512h118v116h-118z" fill="#ffdf94"/><path d="M1012 628a24 40 0 0 1 48 0zM1160 628a24 46 0 0 1 48 0z" fill="#5b3a2c"/><circle cx="1036" cy="574" r="19" fill="#5b3a2c"/><circle cx="1184" cy="568" r="19" fill="#5b3a2c"/><circle cx="920" cy="786" r="38" fill="#0a141a"/><circle cx="1280" cy="786" r="38" fill="#0a141a"/><circle cx="1372" cy="706" r="17" fill="#fff6d8"/></g>`,
@@ -142,16 +173,20 @@ music:c=>`<rect width="1600" height="900" fill="#2a0f3a"/><path d="M860-20L560 9
 news:c=>`<rect width="1600" height="900" fill="#dfe9ee"/><rect x="640" y="70" width="960" height="480" fill="${c}"/><path d="M640 430h90v-90h80v60h70V230h90v170h80V300h110v80h60V190h100v210h80v-80h100v230H640z" fill="#fff" opacity=".22"/><path d="M640 480h140v-50h120v70h170v-90h130v80h170v-60h230v120H640z" fill="#fff" opacity=".22"/><path d="M0 0h600v900H0z" fill="#b9ccd5"/><path d="M0 660h1600v240H0z" fill="#93a9b5"/><path d="M970 640l20-130q110-70 220 0l20 130z" fill="#26324a"/><path d="M1064 490h72l-36 110z" fill="#fff"/><path d="M1092 510h16l8 80-16 20-16-20z" fill="${c}"/><circle cx="1100" cy="410" r="68" fill="#eab992"/><path d="M1030 414q-10-100 78-96 76 4 62 96-20-20-26-46-60 10-90-6-16 22-24 52z" fill="#4a2c22"/><path d="M1078 442q22 14 44 0" fill="none" stroke="#8a4030" stroke-width="7" stroke-linecap="round"/><path d="M740 620h720l-60 210H800z" fill="#fff"/><path d="M740 620h720l-10 36H750z" fill="#26324a"/><path d="M776 740h648l-9 32H785z" fill="${c}"/><path d="M930 600h110l12 20H918z" fill="#f6f6f6"/>`,
 kids:c=>`<rect width="1600" height="900" fill="#8fdcf0"/><circle cx="700" cy="190" r="80" fill="#fff2a8"/><path d="M1290 250a50 50 0 0 1 90-30 60 60 0 0 1 110 30 40 40 0 0 1 0 60h-200a34 34 0 0 1 0-60zM560 380a40 40 0 0 1 76-22 48 48 0 0 1 88 24 32 32 0 0 1 0 48H560a26 26 0 0 1 0-50z" fill="#fff"/><path d="M0 660q300-150 640-20t960-60v320H0z" fill="${c}"/><path d="M0 780q420-140 820-20t780-40v180H0z" fill="#58b368"/><g class="sway"><path d="M930 330a170 170 0 0 1 340 0q0 110-120 210h-100Q930 440 930 330z" fill="#f0564a"/><path d="M1100 160q-90 60-90 170t60 210h60q60-100 60-210t-90-170z" fill="#ffd25e"/><path d="M1056 540l12 70M1144 540l-12 70" stroke="#7a4a24" stroke-width="7"/><path d="M1050 606h100l-12 84h-76z" fill="#a8642e"/><circle cx="1100" cy="584" r="34" fill="#f7f3ea"/><path d="M1078 562q-16-60 6-62 16 8 8 58zM1110 558q0-58 20-56 18 12-4 64z" fill="#f7f3ea"/><circle cx="1088" cy="582" r="5"/><circle cx="1112" cy="582" r="5"/></g><path d="M780 800v-70M1330 790v-80" stroke="#6b4426" stroke-width="16"/><circle cx="780" cy="700" r="56" fill="#2f8a50"/><circle cx="1330" cy="680" r="64" fill="#2f8a50"/>`};
 
+
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('efir-'+k))??d}catch(e){return d}},save=(k,x)=>{try{localStorage.setItem('efir-'+k,JSON.stringify(x))}catch(e){}};
+/* favourites and last channel are kept by name, so editing the list does not mix them up; older saves used numbers */
+const nm=x=>typeof x=='number'?CH[x-1]&&CH[x-1].name:x,byName=x=>CH.find(h=>h.name==nm(x));
 const L0=(navigator.language||'en').slice(0,2);
-const S={v:'home',ch:load('last',1),fil:'all',fav:load('fav',[]),lang:load('lang',T[L0]?L0:'en'),st:load('start',0),eng:load('eng',0),bar:0,list:false,box:''};
-if(!CH[S.ch-1])S.ch=1;
-const bad={};let cur=null,mem={},barT,numT,msgT,dwT,buf='',used=false,slim=false,chk='';
-const t=k=>T[S.lang][k],c=()=>CH[S.ch-1],desc=h=>h.d[['en','de','ru'].indexOf(S.lang)],fill=(k,n,m)=>t(k).replace('{n}',n).replace('{m}',m);
+const S={v:'home',ch:(byName(load('last',1))||CH[0]).n,fil:'all',fav:load('fav',[]).map(nm).filter(Boolean),lang:load('lang',T[L0]?L0:'en'),st:load('start',0),eng:load('eng',0),bar:0,list:false,box:'',m:'keys'};
+const bad={};let cur=null,barT,numT,msgT,dwT,buf='',used=false,slim=false,chk='',cols=5;
+const t=k=>T[S.lang][k],c=()=>CH[S.ch-1],desc=h=>h.d[['en','de','ru'].indexOf(S.lang)],fill=(k,n,m)=>t(k).replace('{n}',n).replace('{m}',m),isF=n=>S.fav.includes(CH[n-1].name);
 const esc=x=>String(x).replace(/[&<>"]/g,q=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[q]));
-const star='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z"/></svg>';
+const ic=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,STAR='M12 2.5l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700l-6.100 3.400 1.400-6.800L2.200 9.600l6.900-.8z',star=ic(STAR),LE='M16 4L7 12l9 8z',RI='M8 4l9 8-9 8z',UP='M4 16l8-9 8 9z',DN='M4 8l8 9 8-9z',PL='M7 4l13 8-13 8z';
 const hm=()=>{const d=new Date;return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-const G=['all','fav','news','film','show','kids','music','region','more'].filter(g=>g=='all'||g=='fav'||CH.some(h=>h.g==g)),pool=()=>CH.filter(h=>S.fil=='all'||(S.fil=='fav'?S.fav.includes(h.n):h.g==S.fil));
+const G=['all','fav','news','film','show','kids','music','region','more'].filter(g=>g=='all'||g=='fav'||CH.some(h=>h.g==g)),inG=g=>CH.filter(h=>g=='all'||(g=='fav'?isF(h.n):h.g==g)),pool=()=>inG(S.fil);
+/* channel up and down stay inside the chosen category */
+const ring=()=>{const p=pool();return p.some(h=>h.n==S.ch)?p:CH},near=d=>{const p=ring(),i=p.findIndex(h=>h.n==S.ch);return p[(i+d+p.length)%p.length]};
 function say(x){$('msg').textContent=x;clearTimeout(msgT);msgT=setTimeout(()=>$('msg').textContent='',3200)}
 /* ---------- playback ---------- */
 const P={n:0,hls:null,ok:false,tries:0,id:0,native:false,seen:0,pos:0,paused:false};let waitT,retT;
@@ -183,71 +218,112 @@ async function check(){if(chk)return;let ok=0,i=0;for(const h of CH){chk=fill('b
   const a=new AbortController,to=setTimeout(()=>a.abort(),9000);let g=false;try{const r=await fetch(h.u,{signal:a.signal,cache:'no-store'});g=r.ok&&(await r.text()).startsWith('#EXTM3U')}catch(e){}clearTimeout(to);
   if(g){ok++;delete bad[h.n]}else bad[h.n]=1}
  chk='';if($('chk'))$('chk').textContent=fill('chkr',ok,CH.length)}
+
 /* ---------- screens ---------- */
-let shown='';function scene(){const k=c().n+'|'+slim;if(k==shown)return;shown=k;$('art').innerHTML=`<svg viewBox="${slim?'730 0 740 900':'0 0 1600 900'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[c().s](c().k)}</svg>`}
-const top1=()=>`<header><b>Эфир</b>${['home','set'].map(x=>`<button data-f data-g="t" data-a="go:${x}" aria-current="${S.v==x}">${t(x)}</button>`).join('')}<span class="clk">${hm()}</span></header>`;
-const hero=()=>`<p class="ch">${S.ch}</p><h1>${esc(c().name)}</h1><p class="sub">${esc(desc(c()))}</p><p class="st" id="stt"></p>`;
-const strip=()=>pool().map(h=>`<button class="card${bad[h.n]?' off':''}" style="--k:${h.k}" data-f data-g="s" data-a="play:${h.n}" data-n="${h.n}"><span>${h.n}${S.fav.includes(h.n)?star:''}</span><b>${esc(h.name)}</b></button>`).join('')||`<p class="none">${t('nof')}</p>`;
-const btn=(a,x,g)=>`<button data-f data-g="${g||'b'}" data-a="${a}">${x}</button>`;
-const barH=()=>S.bar?`<div id="bar"><span class="no">${S.ch}</span><div><h2>${esc(c().name)}</h2><p class="sub">${esc(desc(c()))}</p></div><span class="clk">${hm()}</span>${S.bar==2?`<div class="acts">${btn('zap:1','CH +')}${btn('zap:-1','CH −')}${btn('fav',t(S.fav.includes(S.ch)?'delf':'addf'))}${btn('list',t('list'))}${btn('go:home',t('hb'))}</div>`:''}</div>`:'';
-const listH=()=>S.list?`<div id="lst" class="sc">${CH.map(h=>`<button class="row" data-f data-g="l" data-n="${h.n}" data-a="play:${h.n}"><b>${h.n}</b><span><strong>${esc(h.name)}</strong><span class="sub cut1">${bad[h.n]?t('off'):esc(desc(h))}</span></span></button>`).join('')}</div>`:'';
-const boxH=()=>S.box=='err'?`<div class="box" id="box"><h2>${t('err')}</h2><p class="sub">${S.ch} ${esc(c().name)}. ${t('errt')}</p><div class="acts">${btn('next',t('next'))}${btn('retry',t('retry'))}${btn('go:home',t('hb'))}</div></div>`:S.box=='exit'?`<div class="box" id="box"><h2>${t('exit')}</h2><div class="acts">${btn('stay',t('no'))}${btn('exit',t('yes'))}</div></div>`:'';
-const opt=(l,g,a)=>`<div class="opt"><span>${l}</span><div>${a.map(([k,x,on])=>`<button data-f data-g="${g}" data-a="${k}" aria-pressed="${on}">${x}</button>`).join('')}</div></div>`;
-const setH=()=>`<div class="set">${top1()}<div class="sc"><h1>${t('set')}</h1>${opt(t('lang'),'o1',[['lang:en','English'],['lang:de','Deutsch'],['lang:ru','Русский']].map(x=>[...x,x[0].slice(5)==S.lang]))}${opt(t('start'),'o2',[['start:0',t('s0'),!S.st],['start:1',t('s1'),!!S.st]])}${nativeHls()?opt(t('eng'),'o3',[['eng:0',t('e0'),!S.eng],['eng:1',t('e1'),!!S.eng]]):''}<div class="opt"><span>${t('chk')}</span><div>${btn('check',t('chkb'),'o4')}<span id="chk" style="align-self:center">${chk}</span></div></div><div class="keys">${t('keys').map(k=>`<p><b>${k[0]}</b><span class="sub">${k[1]}</span></p>`).join('')}</div></div></div>`;
-function render(sel){tv.dataset.v=S.v;mem={};
- view.innerHTML=(S.v=='home'?`<div class="home">${top1()}<section id="hero">${hero()}</section><div id="fil" class="sc">${G.map(g=>`<button data-f data-g="f" data-a="fil:${g}" aria-pressed="${S.fil==g}">${t(g)}</button>`).join('')}</div><div id="str" class="sc">${strip()}</div></div>`:S.v=='play'?barH()+listH():setH())+boxH();
- scene();status();cur=null;const e=(sel&&scope().querySelector(sel))||(S.v=='play'&&!S.list&&S.bar!=2&&!S.box?null:scope().querySelector('[data-g=s],[data-g=l],[data-g=b],[aria-pressed=true],[data-f]'));if(e)foc(e,true)}
-const scope=()=>$('box')||S.list&&$('lst')||view;
-function foc(e,jump){if(cur)cur.classList.remove('on');cur=e;e.classList.add('on');mem[e.dataset.g]=e;if(used)e.focus({preventScroll:true});
- const s=e.closest('.sc');if(s){const a=e.getBoundingClientRect(),b=s.getBoundingClientRect();s.scrollTo({left:s.scrollLeft+a.left-b.left-(b.width-a.width)/2,top:s.scrollTop+a.top-b.top-(b.height-a.height)/2,behavior:jump?'auto':'smooth'})}
- if(S.v=='home'&&e.dataset.g=='s'){if(+e.dataset.n!=S.ch){S.ch=+e.dataset.n;$('hero').innerHTML=hero();scene();status()}if(P.n!=S.ch)preview()}}
-function move(dx,dy){if(!cur){render();return}const a=cur.getBoundingClientRect();let best=null,bs=1e9;
- for(const e of scope().querySelectorAll('[data-f]')){if(e==cur)continue;const b=e.getBoundingClientRect(),ov=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);let s;
-  if(dx){if(ov<a.height*.4||(b.left-a.left)*dx<1)continue;s=Math.abs(b.left-a.left)}
-  else{if(ov>2||(b.top-a.top)*dy<1)continue;s=(dy>0?b.top-a.bottom:a.top-b.bottom)*20+Math.max(0,b.left-a.right,a.left-b.right)+Math.abs(b.left-a.left)*.01}
+let shown='';function scene(){const k=c().n+'|'+slim;if(k==shown)return;shown=k;$('art').innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[c().s](c().k)}</svg>`}
+const btn=(a,x,i,p)=>`<button class="b" data-f data-a="${a}"${p==null?'':` aria-pressed="${p}"`}>${i?ic(i):''}${x}</button>`;
+const hint=k=>`<div id="hint">${t(k).map(([a,b])=>`<span><kbd>${a}</kbd>${b}</span>`).join('')}</div>`;
+const rail=()=>`<nav id="rail" class="sc"><b>Эфир</b>${G.map(g=>`<button class="ri" data-f data-g="r" data-a="fil:${g}" aria-current="${S.v=='home'&&S.fil==g}">${t(g)}<span>${inG(g).length}</span></button>`).join('')}<hr>${['set','help'].map(x=>`<button class="ri" data-f data-g="r" data-a="go:${x}" aria-current="${S.v==x}">${t(x)}</button>`).join('')}</nav>`;
+const heroH=()=>`<h1 class="cut1">${esc(c().name)}</h1><p class="sub cut1">${esc(desc(c()))}</p><p class="cut1"><span id="stt"></span>&nbsp;</p><div class="acts">${btn('play:'+S.ch,t('watch'),PL)}${btn('fav',t(isF(S.ch)?'delf':'addf'),STAR)}</div>`;
+const tile=h=>`<div class="tile"><button class="card${bad[h.n]?' off':''}" style="--k:${h.k}" data-f data-g="s" data-a="play:${h.n}" data-n="${h.n}"><i data-off="${t('off')}">${h.n}</i><b>${esc(h.name)}</b></button><button class="sv${isF(h.n)?' is':''}" data-a="star:${h.n}" tabindex="-1" aria-label="${esc(h.name)}: ${t(isF(h.n)?'delf':'addf')}"><svg viewBox="0 0 24 24"><path d="${STAR}"/></svg></button></div>`;
+const gridH=()=>pool().map(tile).join('')||`<p class="none">${t(S.m=='mouse'?'nofm':'nof')}</p>`;
+const homeH=()=>`<div class="wrap">${rail()}<div class="main"><section id="hero">${heroH()}</section><span class="clk">${hm()}</span><div class="gw"><div id="grid" class="sc" style="--cols:${cols}">${gridH()}</div><div class="pgs"><button class="b" data-a="pg:-1" aria-label="▲">${ic(UP)}</button><button class="b" data-a="pg:1" aria-label="▼">${ic(DN)}</button></div></div>${hint(S.m=='mouse'?'hm':'hk')}</div></div>`;
+const side=(d,k,i)=>`<button class="side ${k}" data-a="zap:${d}">${ic(i)}<span>${near(d).n} ${esc(near(d).name)}</span></button>`;
+const barH=()=>{if(!S.bar)return'';const p=ring();return`${side(-1,'l',LE)}${side(1,'r',RI)}<div id="bar"><span class="no">${S.ch}</span><div><h2 class="cut1">${esc(c().name)}${isF(S.ch)?' '+star:''}</h2><p class="sub cut1">${esc(desc(c()))}</p></div><span class="clk">${hm()}</span>${S.bar==2?`<div class="acts">${btn('fav',t(isF(S.ch)?'delf':'addf'),STAR)}${btn('list',t('list'))}${btn('go:home',t('hb'))}</div>`:''}${S.m=='keys'?hint(S.bar==2?'mk':'pk'):''}</div>`};
+const listH=()=>S.list?`<div id="lst" class="sc">${ring().map(h=>`<button class="row" data-f data-g="l" data-n="${h.n}" data-a="play:${h.n}" aria-current="${h.n==S.ch}"><b>${h.n}</b><span><strong class="cut1">${esc(h.name)}</strong><span class="sub cut1">${bad[h.n]?t('off'):esc(desc(h))}</span></span>${isF(h.n)?star:''}</button>`).join('')}</div>`:'';
+const boxH=()=>S.box=='err'?`<div class="box" id="box"><h2>${t('err')}</h2><p class="sub">${S.ch} ${esc(c().name)}. ${t('errt')}</p><div class="acts">${btn('next',t('next'),RI)}${btn('retry',t('retry'))}${btn('go:home',t('hb'))}</div></div>`:S.box=='exit'?`<div class="box" id="box"><h2>${t('exit')}</h2><div class="acts">${btn('stay',t('no'))}${btn('exit',t('yes'))}</div></div>`:'';
+const opt=(l,a)=>`<div class="opt"><span>${l}</span><div>${a}</div></div>`;
+const setH=()=>`<div class="wrap">${rail()}<div class="page sc"><h1>${t('set')}</h1>${opt(t('lang'),[['en','English'],['de','Deutsch'],['ru','Русский']].map(x=>btn('lang:'+x[0],x[1],0,S.lang==x[0])).join(''))}${opt(t('start'),btn('start:0',t('s0'),0,!S.st)+btn('start:1',t('s1'),0,!!S.st))}${nativeHls()?opt(t('eng'),btn('eng:0',t('e0'),0,!S.eng)+btn('eng:1',t('e1'),0,!!S.eng)):''}${opt(t('chk'),btn('check',t('chkb'))+`<span id="chk">${chk}</span>`)}</div></div>`;
+const ks=a=>a.map(k=>`<p class="k"><kbd>${k[0]}</kbd><span>${k[1]}</span></p>`).join('');
+const helpH=()=>`<div class="wrap">${rail()}<div class="page sc"><h1>${t('help')}</h1><p class="tip">${t('tip')}</p><div class="two">${[['keys','ak','at','akeys'],['mouse','mt','mtt','mkeys']].map(([m,a,b,k])=>`<section${S.m==m?' class="now"':''}><h2>${t(a)}</h2><p class="sub">${S.m==m?t('now')+'. ':''}${t(b)}</p>${ks(t(k))}</section>`).join('')}</div></div></div>`;
+const scope=()=>$('box')||(S.list&&$('lst'))||view,qs=q=>scope().querySelector(q);
+function render(sel){const g=$('grid'),y=g?g.scrollTop:0;tv.dataset.v=S.v;tv.dataset.m=S.m;
+ view.innerHTML=(S.v=='home'?homeH():S.v=='play'?barH()+listH():S.v=='set'?setH():helpH())+boxH();
+ scene();status();more();cur=null;if($('grid'))$('grid').scrollTop=y;
+ const e=(sel&&qs(sel))||(S.v=='play'&&!S.list&&S.bar!=2&&!S.box?null:qs('.box [data-f]')||qs(`[data-n="${S.ch}"]`)||qs('[data-g=s],[data-g=l]')||qs('#bar [data-f],.page [aria-pressed=true],[aria-current=true]'));if(e)foc(e,1)}
+const more=()=>{const g=$('grid');if(g)g.parentNode.classList.toggle('more',g.scrollHeight>g.clientHeight+4)};
+/* how: 1 jump, 2 pointer (never scrolls), otherwise smooth */
+function foc(e,how){if(cur&&cur!=e)cur.classList.remove('on');cur=e;e.classList.add('on');if(used&&how!=2)e.focus({preventScroll:true});
+ const s=how!=2&&e.closest('.sc');if(s){const a=e.getBoundingClientRect(),b=s.getBoundingClientRect(),p=slim&&s.id=='rail'?0:a.height*.55;let y=0;if(a.top-p<b.top)y=a.top-p-b.top;else if(a.bottom+p>b.bottom)y=a.bottom+p-b.bottom;const x=s.id=='rail'&&slim?a.left-b.left-(b.width-a.width)/2:0;if(x||y)s.scrollTo({left:s.scrollLeft+x,top:s.scrollTop+y,behavior:how==1?'auto':'smooth'})}
+ if(S.v=='home'&&e.dataset.g=='s'){if(+e.dataset.n!=S.ch){S.ch=+e.dataset.n;$('hero').innerHTML=heroH();scene();status()}if(P.n!=S.ch)preview()}}
+/* category change while the menu on the left keeps the focus */
+function setF(g,into){S.fil=g;const p=pool();if(p.length&&!p.some(h=>h.n==S.ch)){S.ch=p[0].n;preview()}render(into&&p.length?`[data-n="${S.ch}"]`:`[data-a="fil:${g}"]`)}
+function move(k){if(!cur||!cur.isConnected){render();return}const g=cur.dataset.g,all=q=>[...scope().querySelectorAll(q)];
+ if(S.list||g=='r'){ // vertical lists
+  const a=all(g=='r'?'[data-g=r]':'[data-g=l]'),i=a.indexOf(cur),side=slim&&g=='r',d=k==(side?'right':'down')?1:k==(side?'left':'up')?-1:0;
+  if(d){const e=a[i+d];if(e){foc(e);if(g=='r'&&e.dataset.a.startsWith('fil:')&&S.v=='home')setF(e.dataset.a.slice(4))}return}
+  if(g=='r'&&k==(slim?'down':'right')){const e=S.v=='home'?qs(`.card[data-n="${S.ch}"]`)||qs('.card'):qs('.page [data-f]');if(e)foc(e)}return}
+ if(g=='s'){ // grid: right always goes to the next number
+  const a=all('.card'),i=a.indexOf(cur);let e;
+  if(k=='right')e=a[i+1];else if(k=='left')e=i%cols||slim?a[i-1]:qs('[data-g=r][aria-current=true]');
+  else if(k=='down')e=a[i+cols]||(Math.floor(i/cols)<Math.floor((a.length-1)/cols)?a[a.length-1]:null);else e=a[i-cols]||qs('#hero .b');
+  if(e)foc(e);return}
+ // buttons: nearest in that direction
+ const r=cur.getBoundingClientRect(),dx=k=='right'?1:k=='left'?-1:0,dy=k=='down'?1:k=='up'?-1:0;let best=null,bs=1e9;
+ for(const e of all('[data-f]')){if(e==cur||e.dataset.g=='s'||e.dataset.g=='r')continue;const b=e.getBoundingClientRect(),ov=Math.min(r.bottom,b.bottom)-Math.max(r.top,b.top);let s;
+  if(dx){if(ov<r.height*.4||(b.left-r.left)*dx<1)continue;s=Math.abs(b.left-r.left)}else{if(ov>2||(b.top-r.top)*dy<1)continue;s=Math.abs(b.top-r.top)*20+Math.abs(b.left-r.left)}
   if(s<bs){bs=s;best=e}}
- if(!best)return;const g=best.dataset.g;
- if(dy&&g!=cur.dataset.g){const m=mem[g];best=m&&m.isConnected?m:view.querySelector(`[data-g=${g}][aria-current=true],[data-g=${g}][aria-pressed=true]`)||(g=='s'&&view.querySelector(`[data-n="${S.ch}"]`))||best}
- foc(best)}
-function peek(){S.bar=1;S.list=false;S.box='';clearTimeout(barT);barT=setTimeout(()=>{if(S.bar==1&&S.v=='play'&&!S.list){S.bar=0;render()}},4500);render()}
-function play(n,force){clearTimeout(dwT);S.ch=n;save('last',n);S.v='play';if(bad[n]){delete bad[n];force=1}peek();tune(n,force)}
-function go(x){if(x==S.v)return;S.v=x;S.list=false;S.bar=0;S.box='';clearTimeout(barT);$('wait').textContent='';
- if(x=='set')stop();if(x=='home'&&!pool().some(h=>h.n==S.ch))S.fil='all';render(x=='home'?`[data-n="${S.ch}"]`:'');sound()}
-function fav(){const n=S.ch,i=S.fav.indexOf(n);i<0?S.fav.push(n):S.fav.splice(i,1);save('fav',S.fav);say(CH[n-1].name+' '+t(i<0?'added':'gone'));
- if(S.v=='home')render(pool().some(h=>h.n==n)?`[data-n="${n}"]`:pool()[0]?`[data-n="${pool()[0].n}"]`:'[data-a="fil:fav"]');else if(S.bar==2)render('[data-a=fav]')}
-function exitApp(){stop();try{if(typeof SmartTvA_API!='undefined'&&SmartTvA_API.exit)return SmartTvA_API.exit()}catch(e){}window.close();S.box='';render(`[data-n="${S.ch}"]`)}
+ if(!best&&S.v=='home'&&!S.box){if(k=='down')best=qs(`.card[data-n="${S.ch}"]`)||qs('.card');if(k=='left'||k=='up')best=qs('[data-g=r][aria-current=true]')}
+ if(!best&&k=='left'&&(S.v=='set'||S.v=='help')&&!S.box)best=qs('[data-g=r][aria-current=true]');
+ if(best)foc(best);else if(S.v=='help'){const p=qs('.page');if(p)p.scrollBy({top:dy*160,behavior:'smooth'})}}
+/* ---------- actions ---------- */
+function hide(ms){clearTimeout(barT);barT=setTimeout(()=>{if(S.bar&&S.v=='play'&&!S.list&&!S.box){S.bar=0;render()}},ms)}
+function open2(ms){S.bar=2;S.list=false;render('[data-a=fav]');hide(ms)}
+function play(n,force){clearTimeout(dwT);S.ch=n;save('last',c().name);S.v='play';S.list=false;S.box='';if(bad[n]){delete bad[n];force=1}S.bar=S.m=='mouse'?2:1;render('[data-a=fav]');hide(5000);tune(n,force)}
+function go(x){if(x==S.v)return;S.v=x;S.list=false;S.bar=0;S.box='';clearTimeout(barT);clearTimeout(dwT);$('wait').textContent='';
+ if(x!='home'){stop();S.fil='all'}if(x=='home'&&!pool().some(h=>h.n==S.ch))S.fil='all';render(x=='home'?`[data-n="${S.ch}"]`:'');sound()}
+function fav(n=S.ch){const x=CH[n-1].name,i=S.fav.indexOf(x);i<0?S.fav.push(x):S.fav.splice(i,1);save('fav',S.fav);say((i<0?'★ ':'')+x+' '+t(i<0?'added':'gone'));
+ const a=cur&&cur.dataset.a;if(S.v=='home'){if(S.fil=='fav'){const p=pool();if(p.length&&!p.some(h=>h.n==S.ch))S.ch=p[0].n}render(a&&a!='play:'+n?`[data-a="${a}"]`:pool().length?`[data-n="${S.ch}"]`:'[data-a="fil:fav"]')}else if(S.v=='play')render(a?`[data-a="${a}"]`:'')}
+function exitApp(){stop();try{if(typeof SmartTvA_API!='undefined'&&SmartTvA_API.exit)return SmartTvA_API.exit()}catch(e){}window.close();S.box='';render(`[data-n="${S.ch}"]`);say(t('homekey'))}
 function act(e){const[a,x]=e.dataset.a.split(':');
- if(a=='go')go(x);else if(a=='play')play(+x);else if(a=='fav')fav();else if(a=='next')zap(1);else if(a=='retry')play(S.ch,1);
- else if(a=='zap'){zap(+x);S.bar=2;clearTimeout(barT);render(`[data-a="zap:${x}"]`)}
+ if(a=='go')go(x);else if(a=='play')play(+x);else if(a=='fav'){fav();if(S.v=='play')hide(6000)}else if(a=='star')fav(+x);else if(a=='next')zap(1);else if(a=='retry')play(S.ch,1);else if(a=='zap')zap(+x);
+ else if(a=='pg'){const g=$('grid');g.scrollBy({top:x*g.clientHeight*.8,behavior:'smooth'})}
  else if(a=='stay'){S.box='';render(`[data-n="${S.ch}"]`)}else if(a=='exit')exitApp();else if(a=='check')check();
  else if(a=='list'){S.list=true;S.bar=0;render(`[data-n="${S.ch}"]`)}
- else if(a=='fil'){S.fil=x;const p=pool();if(p.length&&!p.some(h=>h.n==S.ch)){S.ch=p[0].n;preview()}render(`[data-a="fil:${x}"]`)}
+ else if(a=='fil'){if(S.v!='home'){S.fil=x;const p=pool();if(p.length)S.ch=p.some(h=>h.n==S.ch)?S.ch:p[0].n;S.v='home'}setF(x,S.m=='keys')}
  else if(a=='lang'){S.lang=x;save('lang',x);document.documentElement.lang=x;render(`[data-a="lang:${x}"]`)}
  else if(a=='start'){S.st=+x;save('start',S.st);render(`[data-a="start:${x}"]`)}
  else if(a=='eng'){S.eng=+x;save('eng',S.eng);render(`[data-a="eng:${x}"]`)}}
-const zap=d=>{const n=(S.ch-1+d+CH.length)%CH.length+1;if(S.v=='play')play(n);else if(S.v=='home'){S.fil='all';S.ch=n;render(`[data-n="${n}"]`)}};
-function key(k){used=true;if(S.v=='play'&&v.muted&&P.ok)v.muted=false;
- if(/^\d$/.test(k)){if(S.box=='exit')return;buf=(buf+k).slice(-2);$('num').textContent=buf;clearTimeout(numT);numT=setTimeout(()=>{const n=+buf;buf='';$('num').textContent='';CH[n-1]?play(n):say(t('nochan')+' '+n)},1300);return}
+const zap=d=>{if(S.v=='play'||S.v=='home'&&S.box!='exit'){const h=near(d);if(S.v=='play')play(h.n);else{const e=qs(`.card[data-n="${h.n}"]`);if(e)foc(e)}}};
+function setM(m){if(S.m==m)return;S.m=m;tv.dataset.m=m;const h=$('hint');if(S.v=='home'&&h)h.outerHTML=hint(m=='mouse'?'hm':'hk');else if(S.v=='help')render('[data-a="go:help"]');if(m=='mouse'&&S.v=='home'&&!pool().length)$('grid').innerHTML=gridH();more()}
+const typed=()=>{const n=+buf,h=CH[n-1];buf='';$('num').textContent='';clearTimeout(numT);h?play(n):say(t('nochan')+' '+n)};
+function key(k){used=true;setM('keys');if(S.v=='play'&&v.muted&&P.ok)v.muted=false;
+ if(/^\d$/.test(k)){if(S.box=='exit'||!buf&&k=='0')return;buf=(buf+k).slice(-3);const h=CH[buf-1];$('num').innerHTML=`<b>${buf}</b>${h?esc(h.name):t('nochan')}`;clearTimeout(numT);numT=setTimeout(typed,1600);return}
+ if(buf){if(k=='ok')return typed();buf='';clearTimeout(numT);$('num').textContent='';if(k=='back')return}
  if(k=='pp'){if(S.v!='play'||!P.n)return;if(v.paused){P.paused=false;v.play().catch(()=>{});say(t('live'))}else{P.paused=true;v.pause();say(t('pause'))}return}
- if(k=='next')return zap(1);if(k=='prev')return zap(-1);if(k=='fav')return fav();if(k=='home')return go('home');
+ if(k=='next')return zap(1);if(k=='prev')return zap(-1);if(k=='fav')return S.v=='home'||S.v=='play'?fav():0;if(k=='home')return go('home');
  if(k=='back'){if(S.box=='exit'){S.box='';return render(`[data-n="${S.ch}"]`)}
-  if(S.v=='play'){if(S.list||S.bar==2){S.list=false;S.bar=0;render()}else go('home')}
-  else if(S.v=='home'){const s=view.querySelector(`#str [data-n="${S.ch}"]`)||view.querySelector('#str [data-f]');if(cur&&cur.dataset.g!='s'&&s)foc(s);else{S.box='exit';render('[data-a=stay]')}}else go('home');return}
+  if(S.v=='play'){if(S.list||S.bar==2&&!S.box){S.list=false;S.bar=0;render()}else go('home')}
+  else if(S.v=='home'){if(cur&&cur.dataset.g!='s'&&qs('.card'))foc(qs(`.card[data-n="${S.ch}"]`)||qs('.card'));else if(S.fil!='all')setF('all',1);else{S.box='exit';render('[data-a=stay]')}}else go('home');return}
  if(S.v=='play'&&!S.list&&!S.box){
-  if(k=='ok')return S.bar==2?act(cur):(S.bar=2,clearTimeout(barT),render('[data-a=fav]'));
-  if(k=='up')return zap(1);if(k=='down')return zap(-1);
-  if(S.bar!=2){if(k=='left'){S.list=true;S.bar=0;render(`[data-n="${S.ch}"]`)}else peek();return}}
- if(k=='ok')return cur&&act(cur);if(S.list&&k=='right'){S.list=false;return render()}
- move(k=='left'?-1:k=='right'?1:0,k=='up'?-1:k=='down'?1:0)}
-const KM={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'ok',' ':'ok',Escape:'back',Backspace:'back',GoBack:'back',BrowserBack:'back',PageUp:'next',ChannelUp:'next',PageDown:'prev',ChannelDown:'prev',Home:'home',ColorF2Yellow:'fav',MediaPlayPause:'pp',MediaPlay:'pp',MediaPause:'pp'};
-const KC={37:'left',38:'up',39:'right',40:'down',13:'ok',8:'back',461:'back',10009:'back',33:'next',427:'next',34:'prev',428:'prev',405:'fav',179:'pp',415:'pp',19:'pp'},KL={KeyF:'fav',KeyH:'home',KeyM:'pp'};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.key=='Tab')return;const d=/^(?:Numpad)?(\d)$/.exec(e.key),k=d?d[1]:KM[e.key]||KC[e.keyCode]||KL[e.code];if(k){e.preventDefault();key(k)}});
+  if(S.bar==2){hide(9000);if(k=='ok')return cur?act(cur):0;if(k=='left'||k=='right')return move(k)}
+  if(k=='ok')return open2(9000);return zap(k=='right'||k=='up'?1:-1)}
+ if(S.list&&k=='left'||S.list&&k=='right'){S.list=false;return render()}
+ if(k=='ok')return cur&&act(cur);move(k)}
+const KM={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'ok',' ':'ok',Select:'ok',Escape:'back',Backspace:'back',GoBack:'back',BrowserBack:'back',PageUp:'next',ChannelUp:'next',PageDown:'prev',ChannelDown:'prev',Home:'home',ColorF2Yellow:'fav',MediaPlayPause:'pp',MediaPlay:'pp',MediaPause:'pp'};
+const KC={37:'left',38:'up',39:'right',40:'down',13:'ok',23:'ok',8:'back',461:'back',10009:'back',33:'next',427:'next',34:'prev',428:'prev',405:'fav',179:'pp',415:'pp',19:'pp'},KL={KeyF:'fav',KeyH:'home',KeyM:'pp'};
+const name=e=>{const d=/^(?:Numpad)?(\d)$/.exec(e.key);return d?d[1]:KM[e.key]||KC[e.keyCode]||KL[e.code]};
+/* OK on a channel waits for release, so that holding it can mean "favourite" */
+let hold=null;const holdable=()=>!buf&&cur&&cur.isConnected&&(cur.dataset.g=='s'||cur.dataset.g=='l')&&!S.box;
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.key=='Tab')return;const k=name(e);if(!k)return;e.preventDefault();
+ if(k!='ok')return key(k);
+ if(hold){if(e.repeat){hold.rep=1;if(!hold.done&&Date.now()-hold.at>550){hold.done=1;clearTimeout(hold.t);fav(hold.n)}}return}
+ if(e.repeat)return;if(!holdable())return key('ok');
+ setM('keys');used=true;const h=hold={at:Date.now(),n:+cur.dataset.n};h.t=setTimeout(()=>{if(hold==h&&!h.rep){hold=null;key('ok')}},1100)});
+addEventListener('keyup',e=>{if(name(e)!='ok'||!hold)return;const h=hold;hold=null;clearTimeout(h.t);if(!h.done)key('ok')});
 /* Android TV browsers send Back as a history step, not as a key */
 try{history.pushState(1,'');addEventListener('popstate',()=>{history.pushState(1,'');key('back')})}catch(e){}
-tv.addEventListener('click',e=>{const f=e.target.closest('[data-f]');used=true;if(S.v=='play'&&v.muted)v.muted=false;if(f){foc(f,true);act(f)}else if(S.v=='play'&&!S.box){if(S.list||S.bar==2){S.list=false;S.bar=0;render()}else key('ok')}});
-const fit=()=>{const w=tv.clientWidth,s=w<560;tv.style.fontSize=Math.max(14,Math.min(w*.0165,tv.clientHeight/29))+'px';if(s!=slim){slim=s;tv.classList.toggle('slim',s);if(cur||S.v=='play')render(cur?`[data-a="${cur.dataset.a}"]`:'')}};
-document.documentElement.lang=S.lang;fit();if(S.st)play(S.ch);else render(`[data-n="${S.ch}"]`);
-addEventListener('resize',fit);
+/* pointer: a mouse, a finger, or a remote that moves a cursor */
+let mx=-1,my=-1;
+tv.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;if(mx<0||Math.abs(e.clientX-mx)+Math.abs(e.clientY-my)<3){if(mx<0){mx=e.clientX;my=e.clientY}return}mx=e.clientX;my=e.clientY;setM('mouse');
+ if(S.v=='play'&&!S.list&&!S.box){if(S.bar!=2){S.bar=2;render('[data-a=fav]')}hide(e.target.closest('#bar,.side')?9000:4000)}
+ const f=e.target.closest('[data-f]');if(f&&f!=cur)foc(f,2)});
+tv.addEventListener('pointerdown',()=>setM('mouse'));
+tv.addEventListener('click',e=>{if(e.detail===0&&hold)return;used=true;if(S.v=='play'&&v.muted)v.muted=false;const f=e.target.closest('[data-a]');if(f)return act(f);
+ if(S.v=='play'&&!S.box){if(S.list||S.bar==2&&e.pointerType=='touch'){S.list=false;S.bar=0;render()}else open2(6000)}});
+const fit=()=>{const w=tv.clientWidth,s=w<560,z=Math.max(14,Math.min(w*.0165,tv.clientHeight/29));tv.style.fontSize=z+'px';const n=s?2:w/z<52?4:5;if(s!=slim||n!=cols){slim=s;cols=n;tv.classList.toggle('slim',s);if(cur||S.v=='play')render(cur?`[data-a="${cur.dataset.a}"]`:'')}more()};
+document.documentElement.lang=S.lang;fit();if(slim)S.m='mouse';if(S.st)play(S.ch);else render(`[data-n="${S.ch}"]`);
+addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(more);
 setInterval(()=>document.querySelectorAll('.clk').forEach(e=>e.textContent=hm()),5000);
 window.__efir={S,P,bad};
 }</script></body></html>
