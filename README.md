@@ -47,7 +47,7 @@ Favourites are stored in the TV's browser by channel name. Their row follows the
 
 ## Channel covers
 
-A channel's cover is a small still of what it last showed on this device. It is taken while the channel plays and stays in the browser; nothing is uploaded. Until then the cover shows rings in the channel's colour from the `CHANNELS` list. Settings, Channel pictures takes a still of every channel in one go. With the TV's own player no stills can be taken.
+A channel's cover is a small still of what it last showed on this device. It is taken while the channel plays and stays in the browser; nothing is uploaded. Until then the cover shows rings in the channel's colour from the `CHANNELS` list. Settings, Channel pictures takes a still of every channel in one go.
 
 ## Archive and rewind
 
@@ -59,6 +59,6 @@ A channel's cover is a small still of what it last showed on this device. It is 
 
 **Rewind**: while watching live, press OK and choose "Back 10 min". It appears when the station's stream keeps enough of the past.
 
-If a channel stays black on the TV, try Settings, Video player, TV's own player. The option appears only if the TV supports it.
+The app always plays channels itself. The video sits in its own component (shadow DOM), so TV Bro does not show its "Watch in TV Bro player" note.
 
 Includes [hls.js](https://github.com/video-dev/hls.js) 1.7.5 (Apache License 2.0, see `LICENSE-hls.js`).
